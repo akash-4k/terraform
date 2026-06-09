@@ -48,8 +48,8 @@ resource "aws_route_table_association" "private_a" {
 }
 
 
-resource "aws_route" "peer_a_to_b_private" {
-  route_table_id            = aws_route_table.private_a.id
+resource "aws_route" "peer_a_to_b_public" {
+  route_table_id            = aws_route_table.public_a.id
   destination_cidr_block    = module.vpc_b.vpc_cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.peer.id
 }

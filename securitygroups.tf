@@ -24,12 +24,20 @@ resource "aws_security_group" "web_sg_a" {
   }
 
   ingress {
-    description = "Traffic from VPC-B"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = [module.vpc_b.vpc_cidr_block]
+    description = "SSH"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
   }
+
+  ingress {
+    description = "ICMP from VPC-A"
+    from_port   = -1
+    to_port     = -1
+    protocol    = "icmp"
+    cidr_blocks = [module.vpc_a.vpc_cidr_block]
+    }
 
   egress {
     from_port   = 0
@@ -70,10 +78,18 @@ resource "aws_security_group" "web_sg_b" {
   }
 
   ingress {
-    description = "Traffic from VPC-A"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "SSH from VPC-A"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = [module.vpc_a.vpc_cidr_block]
+  }
+
+  ingress {
+    description = "ICMP from VPC-A"
+    from_port   = -1
+    to_port     = -1
+    protocol    = "icmp"
     cidr_blocks = [module.vpc_a.vpc_cidr_block]
   }
 
